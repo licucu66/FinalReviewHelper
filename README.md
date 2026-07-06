@@ -18,7 +18,17 @@
 | Word 解析 | python-docx |
 | 前端 | 原生 HTML5 + CSS3 + JavaScript (ES Module) |
 
-## 快速开始
+## 一键部署到 Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+
+1. 点击上方按钮，用 GitHub 账号登录 Render
+2. 授权访问你的 GitHub 仓库
+3. Render 会自动读取 `render.yaml`，无需手动配置
+4. 点击 **Apply** 等待部署完成（约 2-3 分钟）
+5. 部署完成后会得到一个 `https://xxx.onrender.com` 地址
+
+## 本地运行
 
 ```bash
 # 安装依赖

@@ -23,6 +23,7 @@ Thumbs.db
 
 # Project data
 data/*.db
+!data/.gitkeep
 *.docx
 
 # Environment
