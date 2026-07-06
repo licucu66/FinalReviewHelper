@@ -44,9 +44,9 @@ const DocxParser = {
       }
 
       // 题型行: 匹配 "（一）名词解释" 或 "名词解释" 或 "单元" 等
-      const sectionMatch = line.match(/^（[一二三四五六七八九十\d]+）(.+)/);
+      const sectionMatch = line.match(/^（([一二三四五六七八九十\d]+)）(.+)/);
       if (sectionMatch) {
-        currentSection = sectionMatch[1] + sectionMatch[2];
+        currentSection = '（' + sectionMatch[1] + '）' + sectionMatch[2];
         continue;
       }
       if (/^(名词解释|单元)$/.test(line)) {

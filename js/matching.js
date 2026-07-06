@@ -95,7 +95,7 @@ const Matching = {
           '<div class="match-row match-row-right" id="right-' + i + '">' +
           '  <span class="match-num">' + this.getChoiceLabel(i) + '</span>' +
           '  <div class="match-main">' +
-          '    <span class="match-def">' + this.escapeHtml(q ? q.definition : '') + '</span>' +
+          '    <span class="match-def">' + this.renderFormattedText(q ? q.definition : '') + '</span>' +
           '  </div>' +
           '</div>'
         );
@@ -105,11 +105,11 @@ const Matching = {
     const quizArea = document.getElementById('quizArea');
     quizArea.innerHTML =
       '<div class="match-container">' +
-      '  <div class="match-column">' +
+      '  <div class="match-column match-column-left">' +
       '    <div class="match-column-head"><span>题干</span><strong>' + N + ' 项</strong></div>' +
       '    <div class="match-left">' + leftHtml + '</div>' +
       '  </div>' +
-      '  <div class="match-column">' +
+      '  <div class="match-column match-column-right">' +
       '    <div class="match-column-head"><span>定义选项</span><strong>按右侧编号作答</strong></div>' +
       '    <div class="match-list match-list-right">' + rightHtml + '</div>' +
       '  </div>' +
@@ -187,5 +187,9 @@ const Matching = {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+  },
+
+  renderFormattedText(text) {
+    return this.escapeHtml(text || '').replace(/\n/g, '<br>');
   },
 };
