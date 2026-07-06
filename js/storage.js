@@ -182,7 +182,7 @@ function submitAnswers(answers, mapping) {
     } else {
       return {
         ...q,
-        wrongCount: q.wrongCount + 1,
+        wrongCount: (q.wrongCount || 0) + 1,
         lastWrongDate: today,
       };
     }

@@ -9,7 +9,11 @@ const Matching = {
     document.getElementById('btnClear').addEventListener('click', () => this.clear());
     document.getElementById('btnNext').addEventListener('click', () => {
       if (this.submitted) {
-        App.quiz.offset += App.quiz.limit;
+        if (App.quiz.limit > 0) {
+          App.quiz.offset += App.quiz.limit;
+        } else {
+          App.quiz.offset += this.questions.length;
+        }
         this.loadQuestions(App.quiz);
       }
     });
@@ -17,11 +21,9 @@ const Matching = {
   },
 
   loadQuestions(filter) {
-    let pool;
+    let pool = QuizStorage.getQuestionsByChapter(filter.chapterId);
     if (filter.mode === 'wrong') {
-      pool = QuizStorage.getWrongQuestions();
-    } else {
-      pool = QuizStorage.getQuestionsByChapter(filter.chapterId);
+      pool = pool.filter((q) => q.wrongCount > 0);
     }
     if (filter.section) {
       pool = pool.filter((q) => q.section === filter.section);
@@ -58,6 +60,14 @@ const Matching = {
     this.mapping = indices.map((idx) => this.questions[idx].id);
   },
 
+  getCircledNumber(i) {
+    const n = i + 1;
+    if (n <= 20) return String.fromCodePoint(0x245F + n);
+    if (n <= 35) return String.fromCodePoint(0x323C + n);
+    if (n <= 50) return String.fromCodePoint(0x328D + n);
+    return '(' + n + ')';
+  },
+
   render() {
     const chapterTitle = this.questions[0]
       ? QuizStorage.getChapters().find((c) => c.id === this.questions[0].chapterId)?.title || ''
@@ -67,7 +77,6 @@ const Matching = {
       (chapterTitle ? chapterTitle + ' · ' : '') + section;
 
     const N = this.questions.length;
-    const circled = (i) => String.fromCodePoint(0x2460 + i); // ① ② ③ ...
 
     const leftHtml = this.questions
       .map(
@@ -85,7 +94,7 @@ const Matching = {
         const q = this.questions.find((x) => x.id === qId);
         return (
           '<div class="match-row match-right" id="right-' + i + '">' +
-          '  <span class="match-num">' + circled(i) + '</span>' +
+          '  <span class="match-num">' + this.getCircledNumber(i) + '</span>' +
           '  <span class="match-def">' + this.escapeHtml(q ? q.definition : '') + '</span>' +
           '</div>'
         );
@@ -135,7 +144,7 @@ const Matching = {
         input.classList.add('input-wrong');
         const hint = document.createElement('span');
         hint.className = 'match-hint';
-        hint.textContent = '正确答案: ' + String.fromCodePoint(0x2460 + r.correctIndex);
+        hint.textContent = '正确答案: ' + this.getCircledNumber(r.correctIndex);
         row.appendChild(hint);
       }
     });

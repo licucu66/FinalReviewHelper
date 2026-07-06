@@ -107,12 +107,16 @@ const App = {
     const sections = QuizStorage.getSections();
 
     const chSelect = document.getElementById('filterChapter');
+    const prevCh = chSelect.value;
     chSelect.innerHTML = '<option value="0">全部章节</option>' +
       chapters.map((ch) => '<option value="' + ch.id + '">' + ch.title + '</option>').join('');
+    if (prevCh) chSelect.value = prevCh;
 
     const secSelect = document.getElementById('filterSection');
+    const prevSec = secSelect.value;
     secSelect.innerHTML = '<option value="">全部题型</option>' +
       sections.map((s) => '<option value="' + s + '">' + s + '</option>').join('');
+    if (prevSec) secSelect.value = prevSec;
   },
 
   bindQuizFilter() {
