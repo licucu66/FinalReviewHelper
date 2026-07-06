@@ -1,15 +1,6 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-*.egg
-
-# Virtual environments
-venv/
-.venv/
-env/
+# OS
+.DS_Store
+Thumbs.db
 
 # IDE
 .idea/
@@ -17,14 +8,9 @@ env/
 *.swp
 *.swo
 
-# OS
-.DS_Store
-Thumbs.db
+# Trae
+.trae/
 
-# Project data
-data/*.db
-!data/.gitkeep
+# Project data (localStorage handles this)
 *.docx
-
-# Environment
-.env
+__pycache__/

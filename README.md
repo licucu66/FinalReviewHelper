@@ -1,10 +1,10 @@
-# 计算机网络期末连线题
+# 期末复习助手
 
-基于 FastAPI 的本地 Web 题库练习工具，将 `.docx` 格式的题库文件导入后，通过序号匹配连线练习模式进行期末复习训练，支持错题统计与全文搜索。
+基于纯静态网页的题库练习工具，上传 `.docx` 题库文件后，通过序号匹配连线练习模式进行期末复习训练，支持错题统计与全文搜索。所有数据存储在浏览器本地（localStorage），无需后端服务。
 
 ## 功能
 
-- **题库导入**：上传 `.docx` 题库文件，自动解析章节与题目
+- **题库导入**：上传 `.docx` 题库文件，浏览器端自动解析章节与题目
 - **序号匹配练习**：左右双栏序号连线答题，按章节/题型/题量/模式筛选，提交后自动评分
 - **错题统计**：总题数、掌握数、薄弱数统计卡片，各章节正确率横条图，错题明细表
 - **浏览搜索**：章节折叠面板浏览所有题目，术语/定义实时模糊搜索
@@ -13,54 +13,34 @@
 
 | 层级 | 技术 |
 |------|------|
-| 后端 | FastAPI + Uvicorn |
-| 数据库 | SQLite |
-| Word 解析 | python-docx |
-| 前端 | 原生 HTML5 + CSS3 + JavaScript (ES Module) |
+| 文档解析 | mammoth.js（客户端 .docx → 文本） |
+| 数据存储 | localStorage |
+| 前端 | 原生 HTML5 + CSS3 + JavaScript |
 
-## 一键部署到 Render
+## 本地使用
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
-
-1. 点击上方按钮，用 GitHub 账号登录 Render
-2. 授权访问你的 GitHub 仓库
-3. Render 会自动读取 `render.yaml`，无需手动配置
-4. 点击 **Apply** 等待部署完成（约 2-3 分钟）
-5. 部署完成后会得到一个 `https://xxx.onrender.com` 地址
-
-## 本地运行
+直接在浏览器中打开 `index.html`，或通过任意静态文件服务器：
 
 ```bash
-# 安装依赖
-pip install -r requirements.txt
+# Python
+python -m http.server 8000
 
-# 启动服务
-python main.py
-
-# 浏览器打开 http://localhost:8000
+# Node.js
+npx serve .
 ```
 
 ## 项目结构
 
 ```
-QiMo/
-├── main.py                  # 应用入口
-├── requirements.txt         # Python 依赖
-├── app/
-│   ├── database.py          # 数据库初始化与 CRUD
-│   ├── models.py            # Pydantic 数据模型
-│   ├── parser.py            # Word 文档解析引擎
-│   └── routers/
-│       ├── import_router.py # 题库导入 API
-│       ├── quiz_router.py   # 出题/提交答案 API
-│       └── stats_router.py  # 统计/错题/搜索 API
-└── static/
-    ├── index.html           # SPA 入口
-    ├── css/style.css        # 样式
-    └── js/
-        ├── api.js           # API 封装
-        ├── app.js           # 主控制器
-        ├── matching.js      # 练习交互
-        ├── browse.js        # 浏览搜索
-        └── stats.js         # 统计面板
+├── index.html        # 单页应用入口
+├── .nojekyll         # GitHub Pages 配置
+├── css/
+│   └── style.css     # 样式
+└── js/
+    ├── storage.js    # 本地存储与 CRUD
+    ├── parser.js     # .docx 客户端解析
+    ├── app.js        # 主控制器 + Tab 切换
+    ├── matching.js   # 连线练习交互
+    ├── stats.js      # 统计面板
+    └── browse.js     # 浏览搜索
 ```

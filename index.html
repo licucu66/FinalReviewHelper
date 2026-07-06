@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>期末复习助手</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>期末复习助手</h1>
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="import">导入题库</button>
+    <button class="tab-btn" data-tab="quiz">开始练习</button>
+    <button class="tab-btn" data-tab="stats">错题统计</button>
+    <button class="tab-btn" data-tab="browse">浏览搜索</button>
+  </nav>
+</header>
+
+<main class="main-content">
+
+  <!-- Tab 1: 导入题库 -->
+  <section class="tab-panel active" id="tab-import">
+    <div class="card">
+      <h2>上传题库</h2>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-icon">&#128196;</div>
+        <p>点击选择或拖拽 .docx 文件到此处</p>
+      </div>
+      <input type="file" id="fileInput" accept=".docx" hidden>
+      <div id="importStatus"></div>
+    </div>
+    <div class="card">
+      <h2>题库状态</h2>
+      <div id="importSummary"></div>
+      <div id="reimportArea" style="display:none">
+        <button class="btn-reimport" id="reimportBtn">重新导入</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 2: 开始练习 -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="card">
+      <h2>练习设置</h2>
+      <div class="filter-bar">
+        <select id="filterChapter"><option value="0">全部章节</option></select>
+        <select id="filterSection"><option value="">全部题型</option></select>
+        <div class="filter-radio-group">
+          <label><input type="radio" name="quizLimit" value="3" checked><span>3题</span></label>
+          <label><input type="radio" name="quizLimit" value="5"><span>5题</span></label>
+          <label><input type="radio" name="quizLimit" value="10"><span>10题</span></label>
+          <label><input type="radio" name="quizLimit" value="0"><span>全部</span></label>
+        </div>
+        <div class="filter-radio-group">
+          <label><input type="radio" name="quizMode" value="all" checked><span>全部题目</span></label>
+          <label><input type="radio" name="quizMode" value="wrong"><span>仅错题</span></label>
+        </div>
+        <button class="btn-primary" id="btnStartQuiz">开始练习</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="quiz-header">
+        <h3 id="quizInfo"></h3>
+        <span class="quiz-range" id="quizRange"></span>
+      </div>
+      <div id="quizArea">
+        <p class="empty-state">请先设置筛选条件，然后点击"开始练习"</p>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn-primary" id="btnSubmit">提交</button>
+        <button class="btn-secondary" id="btnClear">清空</button>
+        <button class="btn-secondary" id="btnNext">下一组</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 3: 错题统计 -->
+  <section class="tab-panel" id="tab-stats">
+    <div id="statsContainer">
+      <p class="empty-state">尚未导入题库</p>
+    </div>
+  </section>
+
+  <!-- Tab 4: 浏览搜索 -->
+  <section class="tab-panel" id="tab-browse">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="搜索术语或定义...">
+    </div>
+    <div id="browseContainer">
+      <p class="empty-state">尚未导入题库</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/storage.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/app.js"></script>
+<script src="js/matching.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/browse.js"></script>
+
+</body>
+</html>
