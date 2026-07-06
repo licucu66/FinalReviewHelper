@@ -92,7 +92,7 @@ const Matching = {
       .map((qId, i) => {
         const q = this.questions.find((x) => x.id === qId);
         return (
-          '<div class="match-row match-right" id="right-' + i + '">' +
+          '<div class="match-row match-row-right" id="right-' + i + '">' +
           '  <span class="match-num">' + this.getChoiceLabel(i) + '</span>' +
           '  <div class="match-main">' +
           '    <span class="match-def">' + this.escapeHtml(q ? q.definition : '') + '</span>' +
@@ -111,7 +111,7 @@ const Matching = {
       '  </div>' +
       '  <div class="match-column">' +
       '    <div class="match-column-head"><span>定义选项</span><strong>按右侧编号作答</strong></div>' +
-      '    <div class="match-right">' + rightHtml + '</div>' +
+      '    <div class="match-list match-list-right">' + rightHtml + '</div>' +
       '  </div>' +
       '</div>' +
       '<div class="quiz-result-bar" id="resultBar" style="display:none"></div>';

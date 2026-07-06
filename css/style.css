@@ -569,7 +569,7 @@ body {
 }
 
 .match-left,
-.match-right {
+.match-list {
   display: grid;
   gap: 10px;
 }
@@ -586,7 +586,7 @@ body {
   transition: 0.2s ease;
 }
 
-.match-right {
+.match-row-right {
   grid-template-columns: 58px minmax(0, 1fr);
 }
 
@@ -911,7 +911,7 @@ body {
   }
 
   .match-row,
-  .match-right {
+  .match-row-right {
     grid-template-columns: 48px minmax(0, 1fr);
   }
 
