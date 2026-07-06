@@ -60,12 +60,9 @@ const Matching = {
     this.mapping = indices.map((idx) => this.questions[idx].id);
   },
 
-  getCircledNumber(i) {
+  getChoiceLabel(i) {
     const n = i + 1;
-    if (n <= 20) return String.fromCodePoint(0x245F + n);
-    if (n <= 35) return String.fromCodePoint(0x323C + n);
-    if (n <= 50) return String.fromCodePoint(0x328D + n);
-    return '(' + n + ')';
+    return n < 10 ? '0' + n : String(n);
   },
 
   render() {
@@ -82,8 +79,10 @@ const Matching = {
       .map(
         (q, i) =>
           '<div class="match-row" id="row-' + q.id + '">' +
-          '  <span class="match-num">' + (i + 1) + '.</span>' +
-          '  <span class="match-term">' + this.escapeHtml(q.term) + '</span>' +
+          '  <span class="match-num">' + this.getChoiceLabel(i) + '</span>' +
+          '  <div class="match-main">' +
+          '    <span class="match-term">' + this.escapeHtml(q.term) + '</span>' +
+          '  </div>' +
           '  <input type="number" class="match-input" id="input-' + q.id + '" min="1" max="' + N + '" placeholder="?" autocomplete="off">' +
           '</div>'
       )
@@ -94,8 +93,10 @@ const Matching = {
         const q = this.questions.find((x) => x.id === qId);
         return (
           '<div class="match-row match-right" id="right-' + i + '">' +
-          '  <span class="match-num">' + this.getCircledNumber(i) + '</span>' +
-          '  <span class="match-def">' + this.escapeHtml(q ? q.definition : '') + '</span>' +
+          '  <span class="match-num">' + this.getChoiceLabel(i) + '</span>' +
+          '  <div class="match-main">' +
+          '    <span class="match-def">' + this.escapeHtml(q ? q.definition : '') + '</span>' +
+          '  </div>' +
           '</div>'
         );
       })
@@ -104,8 +105,14 @@ const Matching = {
     const quizArea = document.getElementById('quizArea');
     quizArea.innerHTML =
       '<div class="match-container">' +
-      '  <div class="match-left">' + leftHtml + '</div>' +
-      '  <div class="match-right">' + rightHtml + '</div>' +
+      '  <div class="match-column">' +
+      '    <div class="match-column-head"><span>题干</span><strong>' + N + ' 项</strong></div>' +
+      '    <div class="match-left">' + leftHtml + '</div>' +
+      '  </div>' +
+      '  <div class="match-column">' +
+      '    <div class="match-column-head"><span>定义选项</span><strong>按右侧编号作答</strong></div>' +
+      '    <div class="match-right">' + rightHtml + '</div>' +
+      '  </div>' +
       '</div>' +
       '<div class="quiz-result-bar" id="resultBar" style="display:none"></div>';
   },
@@ -144,7 +151,7 @@ const Matching = {
         input.classList.add('input-wrong');
         const hint = document.createElement('span');
         hint.className = 'match-hint';
-        hint.textContent = '正确答案: ' + this.getCircledNumber(r.correctIndex);
+        hint.textContent = '正确答案: ' + this.getChoiceLabel(r.correctIndex);
         row.appendChild(hint);
       }
     });

@@ -9,6 +9,8 @@ const App = {
     this.bindImport();
     this.bindQuizFilter();
     this.renderImportSummary();
+    this.updateDashboard();
+    this.updateCurrentTabLabel(this.currentTab);
     Matching.init();
     Stats.init();
     Browse.init();
@@ -25,10 +27,22 @@ const App = {
     this.currentTab = tab;
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab));
+    this.updateCurrentTabLabel(tab);
 
     if (tab === 'stats') Stats.render();
     if (tab === 'browse') Browse.render();
     if (tab === 'quiz') this.populateFilters();
+  },
+
+  updateCurrentTabLabel(tab) {
+    const labelMap = {
+      import: '导入题库',
+      quiz: '开始练习',
+      stats: '错题统计',
+      browse: '浏览搜索',
+    };
+    const tabLabel = document.getElementById('currentTabLabel');
+    if (tabLabel) tabLabel.textContent = labelMap[tab] || '';
   },
 
   /* ---------- 导入 ---------- */
@@ -85,6 +99,7 @@ const App = {
       '</div>';
 
     this.renderImportSummary();
+    this.updateDashboard();
   },
 
   renderImportSummary() {
@@ -92,13 +107,38 @@ const App = {
     const chapters = QuizStorage.getChapters();
     const questions = QuizStorage.getQuestions();
     if (chapters.length === 0) {
-      summaryEl.innerHTML = '<p>尚未导入题库，请上传 .docx 文件。</p>';
+      summaryEl.innerHTML =
+        '<div class="summary-empty">' +
+        '  <strong>当前没有题库数据</strong>' +
+        '  <p>导入后会自动生成章节、题量和错题概览。</p>' +
+        '</div>';
       document.getElementById('reimportArea').style.display = 'none';
     } else {
+      const sections = QuizStorage.getSections();
+      const stats = QuizStorage.getStats();
       summaryEl.innerHTML =
-        '<p>当前题库: <strong>' + chapters.length + '</strong> 个章节, <strong>' + questions.length + '</strong> 道题</p>';
+        '<div class="summary-grid">' +
+        '  <div class="summary-metric"><span>章节总数</span><strong>' + chapters.length + '</strong></div>' +
+        '  <div class="summary-metric"><span>题目总数</span><strong>' + questions.length + '</strong></div>' +
+        '  <div class="summary-metric"><span>题型数量</span><strong>' + sections.length + '</strong></div>' +
+        '  <div class="summary-metric"><span>当前错题</span><strong>' + stats.wrongQuestionsCount + '</strong></div>' +
+        '</div>';
       document.getElementById('reimportArea').style.display = 'block';
     }
+  },
+
+  updateDashboard() {
+    const chapters = QuizStorage.getChapters();
+    const questions = QuizStorage.getQuestions();
+    const wrongCount = QuizStorage.getWrongQuestions().length;
+
+    const chapterEl = document.getElementById('heroChapterCount');
+    const questionEl = document.getElementById('heroQuestionCount');
+    const wrongEl = document.getElementById('heroWrongCount');
+
+    if (chapterEl) chapterEl.textContent = chapters.length;
+    if (questionEl) questionEl.textContent = questions.length;
+    if (wrongEl) wrongEl.textContent = wrongCount;
   },
 
   /* ---------- 练习筛选 ---------- */

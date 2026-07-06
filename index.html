@@ -9,92 +9,159 @@
 </head>
 <body>
 
-<header class="app-header">
-  <h1>期末复习助手</h1>
-  <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="import">导入题库</button>
-    <button class="tab-btn" data-tab="quiz">开始练习</button>
-    <button class="tab-btn" data-tab="stats">错题统计</button>
-    <button class="tab-btn" data-tab="browse">浏览搜索</button>
-  </nav>
-</header>
-
-<main class="main-content">
-
-  <!-- Tab 1: 导入题库 -->
-  <section class="tab-panel active" id="tab-import">
-    <div class="card">
-      <h2>上传题库</h2>
-      <div class="drop-zone" id="dropZone">
-        <div class="drop-zone-icon">&#128196;</div>
-        <p>点击选择或拖拽 .docx 文件到此处</p>
+<div class="page-shell">
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <span class="brand-kicker">QIMO REVIEW ENGINE</span>
+        <h1>期末复习助手</h1>
+        <p class="brand-subtitle">高强度刷题、错题回收、章节检索，一套前端直接打通导入到复盘。</p>
       </div>
-      <input type="file" id="fileInput" accept=".docx" hidden>
-      <div id="importStatus"></div>
-    </div>
-    <div class="card">
-      <h2>题库状态</h2>
-      <div id="importSummary"></div>
-      <div id="reimportArea" style="display:none">
-        <button class="btn-reimport" id="reimportBtn">重新导入</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tab 2: 开始练习 -->
-  <section class="tab-panel" id="tab-quiz">
-    <div class="card">
-      <h2>练习设置</h2>
-      <div class="filter-bar">
-        <select id="filterChapter"><option value="0">全部章节</option></select>
-        <select id="filterSection"><option value="">全部题型</option></select>
-        <div class="filter-radio-group">
-          <label><input type="radio" name="quizLimit" value="3" checked><span>3题</span></label>
-          <label><input type="radio" name="quizLimit" value="5"><span>5题</span></label>
-          <label><input type="radio" name="quizLimit" value="10"><span>10题</span></label>
-          <label><input type="radio" name="quizLimit" value="0"><span>全部</span></label>
+      <div class="header-status">
+        <div class="status-chip">
+          <span class="status-label">当前模块</span>
+          <strong id="currentTabLabel">导入题库</strong>
         </div>
-        <div class="filter-radio-group">
-          <label><input type="radio" name="quizMode" value="all" checked><span>全部题目</span></label>
-          <label><input type="radio" name="quizMode" value="wrong"><span>仅错题</span></label>
+      </div>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="import">导入题库</button>
+      <button class="tab-btn" data-tab="quiz">开始练习</button>
+      <button class="tab-btn" data-tab="stats">错题统计</button>
+      <button class="tab-btn" data-tab="browse">浏览搜索</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <span class="hero-tag">工业级复习界面</span>
+        <h2>把题库变成可执行的训练面板，而不是一页普通表单。</h2>
+        <p>整体视觉改为高对比金黑体系，练习区、错题区、搜索区统一品牌化风格，信息层级和交互反馈全部重做。</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <span>章节</span>
+          <strong id="heroChapterCount">0</strong>
         </div>
-        <button class="btn-primary" id="btnStartQuiz">开始练习</button>
+        <div class="hero-metric">
+          <span>题目</span>
+          <strong id="heroQuestionCount">0</strong>
+        </div>
+        <div class="hero-metric">
+          <span>错题</span>
+          <strong id="heroWrongCount">0</strong>
+        </div>
       </div>
-    </div>
-    <div class="card">
-      <div class="quiz-header">
-        <h3 id="quizInfo"></h3>
-        <span class="quiz-range" id="quizRange"></span>
-      </div>
-      <div id="quizArea">
-        <p class="empty-state">请先设置筛选条件，然后点击"开始练习"</p>
-      </div>
-      <div class="quiz-actions">
-        <button class="btn-primary" id="btnSubmit">提交</button>
-        <button class="btn-secondary" id="btnClear">清空</button>
-        <button class="btn-secondary" id="btnNext">下一组</button>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Tab 3: 错题统计 -->
-  <section class="tab-panel" id="tab-stats">
-    <div id="statsContainer">
-      <p class="empty-state">尚未导入题库</p>
-    </div>
-  </section>
+    <!-- Tab 1: 导入题库 -->
+    <section class="tab-panel active" id="tab-import">
+      <div class="panel-grid panel-grid-import">
+        <div class="card card-hero">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">IMPORT PIPELINE</span>
+              <h2>上传题库</h2>
+            </div>
+            <span class="section-meta">支持拖拽 `.docx`</span>
+          </div>
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-zone-icon">&#128196;</div>
+            <div class="drop-zone-copy">
+              <strong>点击选择或拖拽文件到此处</strong>
+              <p>文档按章节和 `----` 分隔题干定义即可直接导入。</p>
+            </div>
+          </div>
+          <input type="file" id="fileInput" accept=".docx" hidden>
+          <div id="importStatus"></div>
+        </div>
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">QUESTION BANK</span>
+              <h2>题库状态</h2>
+            </div>
+          </div>
+          <div id="importSummary"></div>
+          <div id="reimportArea" style="display:none">
+            <button class="btn-reimport" id="reimportBtn">重新导入</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- Tab 4: 浏览搜索 -->
-  <section class="tab-panel" id="tab-browse">
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="搜索术语或定义...">
-    </div>
-    <div id="browseContainer">
-      <p class="empty-state">尚未导入题库</p>
-    </div>
-  </section>
+    <!-- Tab 2: 开始练习 -->
+    <section class="tab-panel" id="tab-quiz">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">TRAINING SETUP</span>
+            <h2>练习设置</h2>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="filterChapter"><option value="0">全部章节</option></select>
+          <select id="filterSection"><option value="">全部题型</option></select>
+          <div class="filter-radio-group">
+            <label><input type="radio" name="quizLimit" value="3" checked><span>3题</span></label>
+            <label><input type="radio" name="quizLimit" value="5"><span>5题</span></label>
+            <label><input type="radio" name="quizLimit" value="10"><span>10题</span></label>
+            <label><input type="radio" name="quizLimit" value="0"><span>全部</span></label>
+          </div>
+          <div class="filter-radio-group">
+            <label><input type="radio" name="quizMode" value="all" checked><span>全部题目</span></label>
+            <label><input type="radio" name="quizMode" value="wrong"><span>仅错题</span></label>
+          </div>
+          <button class="btn-primary" id="btnStartQuiz">开始练习</button>
+        </div>
+      </div>
+      <div class="card card-quiz">
+        <div class="quiz-header">
+          <div>
+            <span class="section-tag">MATCHING DRILL</span>
+            <h3 id="quizInfo"></h3>
+          </div>
+          <span class="quiz-range" id="quizRange"></span>
+        </div>
+        <div id="quizArea">
+          <p class="empty-state">请先设置筛选条件，然后点击“开始练习”</p>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn-primary" id="btnSubmit">提交</button>
+          <button class="btn-secondary" id="btnClear">清空</button>
+          <button class="btn-secondary" id="btnNext">下一组</button>
+        </div>
+      </div>
+    </section>
 
-</main>
+    <!-- Tab 3: 错题统计 -->
+    <section class="tab-panel" id="tab-stats">
+      <div id="statsContainer">
+        <p class="empty-state">尚未导入题库</p>
+      </div>
+    </section>
+
+    <!-- Tab 4: 浏览搜索 -->
+    <section class="tab-panel" id="tab-browse">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">SEARCH CONSOLE</span>
+            <h2>浏览搜索</h2>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="搜索术语或定义...">
+        </div>
+        <div id="browseContainer">
+          <p class="empty-state">尚未导入题库</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
 
 <script src="js/storage.js"></script>
 <script src="js/parser.js"></script>
