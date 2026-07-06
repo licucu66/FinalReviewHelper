@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>期末复习助手</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Final Review Toolkit</p>
+          <h1>期末复习助手</h1>
+        </div>
+        <div class="topbar-status">
+          <span id="globalStatusText">尚未导入题库</span>
+        </div>
+      </header>
+
+      <nav class="tabs" id="tabNav">
+        <button class="tab-button active" data-tab="import">导入题库</button>
+        <button class="tab-button" data-tab="practice">开始练习</button>
+        <button class="tab-button" data-tab="stats">错题统计</button>
+        <button class="tab-button" data-tab="browse">浏览搜索</button>
+      </nav>
+
+      <main class="page-container">
+        <section class="tab-panel active" data-panel="import">
+          <div class="panel-grid single">
+            <article class="card card-hero">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">题库导入</p>
+                  <h2>上传 Word 题库文件</h2>
+                </div>
+              </div>
+              <form id="importForm" class="import-form">
+                <label class="upload-dropzone" for="fileInput" id="dropzone">
+                  <input id="fileInput" name="file" type="file" accept=".docx" hidden />
+                  <span class="dropzone-title">点击或拖拽 `.docx` 文件到这里</span>
+                  <span class="dropzone-subtitle"
+                    >仅支持按 “术语----定义” 结构整理的题库文档</span
+                  >
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="primary-button">导入题库</button>
+                  <span id="importStatus" class="helper-text">等待上传</span>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">当前题库</p>
+                  <h2>导入结果概览</h2>
+                </div>
+              </div>
+              <div id="importSummary" class="empty-state">
+                尚未检测到题库数据，请先导入 `.docx` 文件。
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="practice">
+          <div class="panel-grid single">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">筛选条件</p>
+                  <h2>开始练习</h2>
+                </div>
+              </div>
+
+              <form id="practiceFilters" class="filters-grid">
+                <label class="field">
+                  <span>章节</span>
+                  <select id="chapterSelect">
+                    <option value="0">全部章节</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>题型</span>
+                  <select id="sectionSelect">
+                    <option value="">全部题型</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>每组题数</span>
+                  <select id="limitSelect">
+                    <option value="3">3 题</option>
+                    <option value="5" selected>5 题</option>
+                    <option value="10">10 题</option>
+                    <option value="0">全部</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>模式</span>
+                  <select id="modeSelect">
+                    <option value="all">全部题目</option>
+                    <option value="wrong">仅错题</option>
+                  </select>
+                </label>
+
+                <div class="field action-field">
+                  <span>操作</span>
+                  <button type="submit" class="primary-button">开始练习</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="practice-headline">
+                <div>
+                  <p class="card-kicker">连线练习</p>
+                  <h2 id="practiceTitle">等待开始</h2>
+                </div>
+                <div class="practice-meta">
+                  <span id="practiceProgress">0/0 题</span>
+                  <span id="practiceAccuracy">正确率：--</span>
+                </div>
+              </div>
+
+              <div id="practiceBoard" class="practice-board empty-state">
+                选择筛选条件后点击“开始练习”。
+              </div>
+
+              <div class="practice-actions">
+                <button id="submitPracticeButton" class="primary-button" disabled>提交</button>
+                <button id="clearPracticeButton" class="secondary-button" disabled>清空</button>
+                <button id="nextPracticeButton" class="secondary-button" disabled>下一组</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="stats">
+          <div class="panel-grid single">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">掌握情况</p>
+                  <h2>错题统计</h2>
+                </div>
+              </div>
+              <div id="statsSummary" class="stats-summary empty-state">
+                导入题库后将显示统计数据。
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">章节正确率</p>
+                  <h2>章节表现</h2>
+                </div>
+              </div>
+              <div id="chapterStats" class="chapter-stats empty-state">暂无章节数据。</div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">错题列表</p>
+                  <h2>薄弱题目</h2>
+                </div>
+              </div>
+              <div id="wrongQuestionsTable" class="table-wrapper empty-state">
+                目前没有错题记录。
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="browse">
+          <div class="panel-grid single">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="card-kicker">浏览与搜索</p>
+                  <h2>章节题库检索</h2>
+                </div>
+              </div>
+              <div class="search-row">
+                <input
+                  id="searchInput"
+                  type="search"
+                  class="search-input"
+                  placeholder="输入术语或定义关键词"
+                />
+              </div>
+              <div id="browseResults" class="browse-results empty-state">
+                导入题库后可按章节浏览或搜索。
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/static/js/app.js"></script>
+  </body>
+</html>
